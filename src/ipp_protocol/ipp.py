@@ -4,16 +4,10 @@ import urllib.parse as urlparse
 import requests
 from deepmerge import always_merger
 
-import datatypes as Types
-from constants import (
-	TEMPLATE_CHARSET,
-	TEMPLATE_IDENTITY,
-	TEMPLATE_LANGUAGE,
-	TEMPLATE_VERSION,
-)
-from enumerators import DelimTags, Operations, StatusCodes, ValueTags
-from representations import str_groups
-from serializer import Serializer
+from . import datatypes as Types
+from .enumerators import DelimTags, Operations, StatusCodes, ValueTags
+from .representations import str_groups
+from .serializer import Serializer
 
 
 def check_range(enum, min_bound, max_bound):
@@ -72,7 +66,11 @@ class Response:
 
 	def get_group_attr(self, tag: DelimTags, key: str, default = None):
 		group = self.get_group(tag)
-		return group and group.get(key, default)
+
+		if group is None:
+			return default
+
+		return group.get(key, default)
 
 	def decode_response(self, packet: Serializer):
 		(self.ver_major, self.ver_minor, self.status, self.identifier) = packet.rd_header()
@@ -129,15 +127,15 @@ class Response:
 class Client:
 	def __init__(
 		self,
-		url,
-		version = TEMPLATE_VERSION,
-		user_name = TEMPLATE_IDENTITY,
-		user_agent = TEMPLATE_IDENTITY,
-		charset = TEMPLATE_CHARSET,
-		language = TEMPLATE_LANGUAGE,
-		timeout = 10,
-		session = True,
-		verify = True
+		url: str,
+		version: tuple[int, int] = (2, 0),
+		user_name: str = "py_ipp-protocol-username",
+		user_agent: str = "py_ipp-protocol",
+		charset: str = "utf-8",
+		language: str = "en-US",
+		timeout: float = 10,
+		session: bool = True,
+		verify: bool = True
 	):
 		self.ver_major, self.ver_minor = version
 		self.user_agent = user_agent
@@ -197,7 +195,6 @@ class Client:
 		)
 
 		status = http_response.status_code
-		print(http_response.content, http_response.headers.get("WWW-Authenticate"))
 
 		if status == 426:
 			raise RuntimeError("Server requires a connection upgrade.", http_response.headers.get("Upgrade"))
@@ -217,63 +214,3 @@ class Client:
 		assert response.identifier == identifier, "Received a incorrect identifier in the response"
 
 		return response
-
-
-client = Client("ipp://<host>:631/ipp/print", (2, 0), "ipp-protocol", timeout = 5)
-
-response = client.execute(
-	Operations.GET_PRINTER_ATTRIBUTES,
-	{DelimTags.OPERATION_ATTRIBUTES: {
-		"requested-attributes": Types.STR_KEYWORD("all"),
-	}}
-)
-print(response)
-
-import pathlib
-"""
-response = client.execute(
-	Operations.PRINT_JOB,
-	{
-		DelimTags.OPERATION_ATTRIBUTES: {
-			"attributes-charset":          Types.STR_CHARSET("utf-8"),
-			"attributes-natural-language": Types.STR_NATURAL_LANG("en"),
-			"requesting-user-name":        Types.STR_NAME("ipp-protocol"),
-			"document-format":             Types.STR_MIME_TYPE("image/jpeg"),
-			"job-name":                    Types.STR_NAME("job-name-test-123")
-		},
-		#DelimTags.JOB_ATTRIBUTES: {
-			#"job-accounting-user-id": Types.STR_NAME("accounting-user-id-123"),
-			#"job-account-id":         Types.STR_NAME("account-id-123"),
-
-			#"media-col": Types.BIN_COLLECTION({
-			#	"media-source": Types.STR_KEYWORD("auto")
-			#})
-		#}
-	},
-	pathlib.Path("message.jpg").read_bytes()
-)
-print(response)
-#"""
-
-#"""
-response = client.execute(
-	Operations.GET_JOBS,
-	{
-		DelimTags.OPERATION_ATTRIBUTES: {
-			"attributes-charset": Types.STR_CHARSET("utf-8"),
-			"attributes-natural-language": Types.STR_NATURAL_LANG("en"),
-			"requesting-user-name": Types.STR_NAME("ipp-protocol"),
-			"requested-attributes": Types.STR_KEYWORD("all"),
-			"which-jobs": Types.STR_KEYWORD("all"),
-			"my-jobs": Types.INT_BOOLEAN(True)
-		}
-	},
-)
-print(response)
-#"""
-
-#print(f"Data sent: {packet.finish()}\n")
-#print(f"Data received: {response.content}\n")
-
-#resp = Response()
-#resp.decode_response(Serializer(response.content))

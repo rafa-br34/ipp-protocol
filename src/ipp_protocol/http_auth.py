@@ -39,9 +39,3 @@ class Authentication:
 				continue
 
 			assert challenge
-
-
-r = Authentication("a", "b")
-r.parse_authorization(
-	'Digest realm="IPP@Canon5735", qop="auth", algorithm=SHA-256, nonce="e21d47b06bf48086f2ea686b7fe0c81f", Digest realm="IPP@Canon5735", qop="auth", algorithm=MD5, nonce="e21d47b06bf48086f2ea686b7fe0c81f"'
-)

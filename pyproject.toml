@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ipp-protocol"
+version = "0.1.0"
+authors = [
+	{ name = "rafa_br34", email = "rafa_br34@exulan.com.au" },
+]
+description = "A pure Python implementation of the Internet Printing Protocol (IPP)"
+readme = "README.md"
+requires-python = ">=3.10"
+classifiers = [
+	"Operating System :: OS Independent",
+	"Programming Language :: Python :: 3",
+	"Programming Language :: Python :: 3.10",
+	"Programming Language :: Python :: 3.11",
+	"Programming Language :: Python :: 3.12",
+	"Programming Language :: Python :: 3.13",
+	"Intended Audience :: Developers",
+	"Intended Audience :: System Administrators",
+	"Development Status :: 3 - Alpha",
+	"Natural Language :: English",
+	"Topic :: Internet",
+	"Topic :: Printing",
+	"Topic :: Software Development :: Libraries :: Python Modules",
+]
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = [
+	"requests>=2.28",
+	"deepmerge>=1.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/rafa-br34/ipp-protocol"
+Issues = "https://github.com/rafa-br34/ipp-protocol/issues"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+packages = ["ipp_protocol"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["ipp_protocol"]

@@ -2,11 +2,11 @@ import math
 import struct
 from datetime import datetime, timedelta, timezone
 
-from basetypes import BaseType, BaseValue
-from constants import STRUCT_DATE_AND_TIME, STRUCT_RANGE, STRUCT_RESOLUTION
-from enumerators import Enum, ResolutionType, ValueTags
-from representations import str_item, str_list, str_values
-from serializer import Serializer
+from .basetypes import BaseType, BaseValue
+from .constants import STRUCT_DATE_AND_TIME, STRUCT_RANGE, STRUCT_RESOLUTION
+from .enumerators import Enum, ResolutionType, ValueTags
+from .representations import str_item, str_list, str_values
+from .serializer import Serializer
 
 
 class _OOB_BASE(BaseValue):
@@ -134,21 +134,17 @@ class BIN_DATETIME(BaseValue):
 	def encode(self):
 		assert isinstance(self.value, datetime), "Input value for BIN_DATETIME can only be datetime"
 		dt = self.value
-		tzinfo = dt.tzinfo
-		offset = None
+		offset = dt.utcoffset()
 
-		if tzinfo:
-			offset = tzinfo.utcoffset(None)
-
-		if offset:
-			minutes = offset.total_seconds() // 60
+		if offset is None:
+			off_mul = '+'
+			off_hours = 0
+			off_mins = 0
+		else:
+			minutes = int(offset.total_seconds() // 60)
 
 			off_mul = minutes < 0 and '-' or '+'
-			off_mins, off_hours = divmod(abs(minutes), 60)
-		else:
-			off_mul = '+'
-			off_mins = 0
-			off_hours = 0
+			off_hours, off_mins = divmod(abs(minutes), 60)
 
 		return struct.pack(
 			STRUCT_DATE_AND_TIME, dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second, dt.microsecond // 100000,
@@ -162,12 +158,15 @@ class BIN_DATETIME(BaseValue):
 			STRUCT_DATE_AND_TIME, value
 		)
 
-		# @todo This is sketchy!
-		if month not in range(1, 12) or hour not in range(0, 24):
-			self.value = datetime.min
-			return
+		sign = {ord('+'): 1, ord('-'): -1}.get(off_mul)
 
-		tz_delta = timedelta(hours = off_hours, minutes = off_mins) * (0x2C - off_mul)
+		if sign is None:
+			raise ValueError("Invalid timezone sign in BIN_DATETIME")
+
+		if off_hours > 23 or off_mins > 59:
+			raise ValueError("Invalid timezone offset in BIN_DATETIME")
+
+		tz_delta = timedelta(hours = off_hours, minutes = off_mins) * sign
 		self.value = datetime(
 			year = year,
 			month = month,
@@ -263,7 +262,7 @@ class BIN_COLLECTION(BaseValue):
 					collection[name] = items
 				elif tag == ValueTags.BIN_END_COLLECTION:
 					break
-				elif items:
+				elif items is not None:
 					obj = TAG_CODEC_MAP[tag]()
 					obj.decode(val, packet)
 					items.append(obj)

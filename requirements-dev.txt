@@ -1,1 +1,3 @@
-deepmerge
+coverage
+yapf
+pytest

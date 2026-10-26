@@ -20,7 +20,9 @@ def str_values(obj, pad, mul):
 	for idx, (key, val) in enumerate(obj.items()):
 		sep = idx != 0 and ",\n" or ''
 
-		if isinstance(val, list) and len(val) > 1:
+		if isinstance(val, list) and len(val) == 1:
+			string += f"{sep}{padding}{key}: {str_item(val[0], pad, mul)}"
+		elif isinstance(val, list) and len(val) > 1:
 			string += f"{sep}{padding}{key}: ["
 			string += str_list(val, pad, mul + 1)
 			string += f"\n{padding}]"
