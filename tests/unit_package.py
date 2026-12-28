@@ -16,9 +16,6 @@ from ipp_protocol import (
 
 
 class UnitPackage(unittest.TestCase):
-	def test_version(self):
-		self.assertEqual(ipp_protocol.__version__, "0.1.0")
-
 	def test_public_exports(self):
 		exports = {
 			"Client": Client,

@@ -2,6 +2,11 @@
 
 A pure Python implementation of the Internet Printing Protocol (IPP).
 
+[![Tests](https://github.com/rafa-br34/ipp-protocol/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/rafa-br34/ipp-protocol/actions/workflows/tests.yml)
+[![Coverage](https://codecov.io/gh/rafa-br34/ipp-protocol/branch/main/graph/badge.svg)](https://codecov.io/gh/rafa-br34/ipp-protocol)
+[![PyPI](https://img.shields.io/pypi/v/ipp-protocol?color=blue&label=PyPI)](https://pypi.org/project/wireguard-protocol/)
+[![Downloads](https://img.shields.io/pypi/dm/ipp-protocol)](https://pypistats.org/packages/ipp-protocol)
+
 ## Table of Contents
 
 - [ipp-protocol](#ipp-protocol)
