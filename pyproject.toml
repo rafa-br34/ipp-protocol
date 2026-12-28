@@ -4,9 +4,9 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ipp-protocol"
-version = "0.1.0"
+version = "0.1.1"
 authors = [
-	{ name = "rafa_br34", email = "rafa_br34@exulan.com.au" },
+	{ name = "rafa_br34", email = "rafa_br34@exulan.com" },
 ]
 description = "A pure Python implementation of the Internet Printing Protocol (IPP)"
 readme = "README.md"
