@@ -25,7 +25,7 @@ pkt.wr_delimiter(DelimTags.END_OF_ATTRIBUTES)
 
 pkt.wr_bytes(b"") # Payload (if any)
 
-# RFC 8010 @ 4
+# RFC 8010 § 4
 response = requests.post(
 	url = "http://addr:631/ipp/print",
 	data = pkt.finish(),

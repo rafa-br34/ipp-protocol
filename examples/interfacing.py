@@ -12,7 +12,7 @@ response = client.execute(
 	Operations.GET_PRINTER_ATTRIBUTES,
 	{
 		DelimTags.OPERATION_ATTRIBUTES: {
-			"requested-attributes": Types.STR_KEYWORD("all") # RFC 8011 @ 4.2.5.1
+			"requested-attributes": Types.STR_KEYWORD("all") # RFC 8011 § 4.2.5.1
 		}
 	}
 )
@@ -39,10 +39,10 @@ response = client.execute(
 			"job-name":                    Types.STR_NAME("interfacing.py")
 		},
 		DelimTags.JOB_ATTRIBUTES: {
-			# NOTE Some printers do not support "media-col" (PWG 5100.13 @ 7.6) at all.
+			# NOTE Some printers do not support "media-col" (PWG 5100.13 § 7.6) at all.
 			# So removing this part might be needed depending on your printer.
 			"media-col": Types.BIN_COLLECTION({
-				"media-source": Types.STR_KEYWORD("auto") # Describes which media source (paper tray) to use (PWG 5100.13 @ 7.6.5)
+				"media-source": Types.STR_KEYWORD("auto") # Describes which media source (paper tray) to use (PWG 5100.13 § 7.6.5)
 			})
 		}
 	},

@@ -126,7 +126,7 @@ class BIN_UNSPECIFIED(_BIN_BASE):
 		super().__init__(ValueTags.BIN_UNSPECIFIED, value)
 
 
-# RFC 8011 @ 5.1.15
+# RFC 8011 § 5.1.15
 class BIN_DATETIME(BaseValue):
 	def __init__(self, value = None):
 		super().__init__(ValueTags.BIN_DATETIME, value)
@@ -179,7 +179,7 @@ class BIN_DATETIME(BaseValue):
 		)
 
 
-# RFC 8011 @ 5.1.16
+# RFC 8011 § 5.1.16
 class BIN_RESOLUTION(BaseType):
 	def __init__(self, x_feed = None, y_feed = None, resolution = ResolutionType.DPI):
 		super().__init__(ValueTags.BIN_RESOLUTION)
@@ -205,7 +205,7 @@ class BIN_RESOLUTION(BaseType):
 		return f"BIN_RESOLUTION({self.x_feed}, {self.y_feed}, {self.resolution})"
 
 
-# RFC 8011 @ 5.1.14
+# RFC 8011 § 5.1.14
 class BIN_RANGE_OF_INT(BaseType):
 	def __init__(self, minimum = None, maximum = None):
 		super().__init__(ValueTags.BIN_RANGE_OF_INT)

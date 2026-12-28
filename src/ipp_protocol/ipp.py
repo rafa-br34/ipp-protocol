@@ -171,7 +171,7 @@ class Client:
 		return urlparse.urlunparse(url)
 
 	def execute(self, operation, groups, data = None):
-		identifier = random.randint(0x00000001, 0x7FFFFFFF) # RFC 8011 @ 4.1.2
+		identifier = random.randint(0x00000001, 0x7FFFFFFF) # RFC 8011 § 4.1.2
 		packet = Serializer()
 
 		request = self._build_request(operation, groups, data, identifier)

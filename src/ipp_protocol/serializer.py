@@ -146,7 +146,7 @@ class Serializer:
 			self.wr_attribute(tag, key, val, idx == 0)
 
 	def wr_class_value(self, key: str | None, val: BaseType, first: bool):
-		# RFC 8010 @ 3.5.4 A collection starts with a zero-length value, the members follow it inline.
+		# RFC 8010 § 3.5.4 A collection starts with a zero-length value, the members follow it inline.
 		if val.type == ValueTags.BIN_BEG_COLLECTION:
 			self.wr_attribute(val.type, key, b"", first)
 			self.wr_bytes(val.encode())
