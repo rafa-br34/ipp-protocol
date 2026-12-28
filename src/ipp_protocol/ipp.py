@@ -56,9 +56,9 @@ class Response:
 		self.data = None
 
 	def get_status(self):
-		if self.status in StatusCodes:
+		try:
 			return StatusCodes(self.status)
-		else:
+		except ValueError:
 			return self.status
 
 	def get_group(self, tag: DelimTags) -> dict | None:
