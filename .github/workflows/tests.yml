@@ -23,8 +23,7 @@ jobs:
       - name: Install dependencies
         run: |
           python3 -m pip install --upgrade pip
-          python3 -m pip install -r requirements.txt coverage
-          python3 -m pip install toml
+          python3 -m pip install -r requirements.txt "coverage[toml]"
 
       - name: Run test suite with coverage
         run: |
