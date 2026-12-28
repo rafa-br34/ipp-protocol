@@ -1,5 +1,5 @@
 import struct
-from typing import Iterator
+from collections.abc import Iterator
 
 from .basetypes import BaseType
 from .constants import STRUCT_IPP_HEADER
@@ -8,8 +8,8 @@ from .enumerators import DelimTags, Operations, ValueTags
 
 class Serializer:
 	def __init__(self, content: bytes | None = None):
-		self.content = content or bytes()
-		self.pointer = int()
+		self.content = content or b""
+		self.pointer = 0
 
 	#
 	# General purpose datatypes
@@ -17,11 +17,11 @@ class Serializer:
 
 	def load(self, content):
 		self.content = content
-		self.pointer = int()
+		self.pointer = 0
 
 	def clear(self):
-		self.content = bytes()
-		self.pointer = int()
+		self.content = b""
+		self.pointer = 0
 
 	def remaining(self):
 		return len(self.content) - self.pointer

@@ -1,5 +1,6 @@
 import requests
-from ipp_protocol import Serializer, Operations, ValueTags, DelimTags
+
+from ipp_protocol import DelimTags, Operations, Serializer, ValueTags
 
 # In this example we use the Packet class (from serializer.py) to write and read a packet
 # Check RFC 8010 & RFC 8011 for more information
@@ -15,11 +16,13 @@ pkt.wr_header(
 pkt.wr_delimiter(DelimTags.OPERATION_ATTRIBUTES)
 
 # wr_attributes can also be used to write a Iterable of bytes
+# yapf: disable
 pkt.wr_attribute(ValueTags.STR_CHARSET,      "attributes-charset",          b"utf-8")
 pkt.wr_attribute(ValueTags.STR_NATURAL_LANG, "attributes-natural-language", b"en")
 pkt.wr_attribute(ValueTags.STR_KEYWORD,      "requested-attributes",        b"all")
 pkt.wr_attribute(ValueTags.STR_NAME,         "requesting-user-name",        b"ipp-protocol")
 pkt.wr_attribute(ValueTags.STR_URI,          "printer-uri",                 b"ipp://addr:631/ipp/print")
+# yapf: enable
 
 pkt.wr_delimiter(DelimTags.END_OF_ATTRIBUTES)
 
@@ -47,14 +50,13 @@ while True:
 
 	if isinstance(tag, DelimTags):
 		print(f"DELIMITER({tag.name})")
-		
+
 		if tag == DelimTags.END_OF_ATTRIBUTES:
 			break
 	else:
 		key, val, first = pkt.rd_attribute()
-		
+
 		if first:
 			print(f"  {key.decode()} ({tag.name}):\n    {val}")
 		else:
 			print(f"    {val} ({tag.name})")
-

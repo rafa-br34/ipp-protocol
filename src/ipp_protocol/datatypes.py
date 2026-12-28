@@ -9,7 +9,7 @@ from .representations import str_item, str_list, str_values
 from .serializer import Serializer
 
 
-class _OOB_BASE(BaseValue):
+class _OOB_BASE(BaseValue): # noqa: RUF100, S101
 	def encode(self):
 		return b""
 
@@ -18,7 +18,7 @@ class _OOB_BASE(BaseValue):
 		self.value = None
 
 
-class _INT_BASE(BaseValue):
+class _INT_BASE(BaseValue): # noqa: RUF100, S101
 	def encode(self):
 		return int(self.value).to_bytes(length = 4, byteorder = "big", signed = True)
 
@@ -26,7 +26,7 @@ class _INT_BASE(BaseValue):
 		self.value = int.from_bytes(value, "big", signed = True)
 
 
-class _STR_BASE(BaseValue):
+class _STR_BASE(BaseValue): # noqa: RUF100, S101
 	def encode(self):
 		assert isinstance(self.value, str), f"Expected str object for {self.__class__.__name__}"
 		return self.value.encode()
@@ -38,7 +38,7 @@ class _STR_BASE(BaseValue):
 		return f"{self.__class__.__name__}(\"{self.value}\")"
 
 
-class _BIN_BASE(BaseValue):
+class _BIN_BASE(BaseValue): # noqa: RUF100, S101
 	def encode(self):
 		return self.value
 
@@ -46,7 +46,7 @@ class _BIN_BASE(BaseValue):
 		self.value = value
 
 
-class _BIN_WITH_LANG(BaseType):
+class _BIN_WITH_LANG(BaseType): # noqa: RUF100, S101
 	def __init__(self, obj_type, value, lang):
 		super().__init__(obj_type)
 		self.value = value
@@ -73,27 +73,27 @@ class _BIN_WITH_LANG(BaseType):
 		return f"{self.__class__.__name__}(\"{self.value}\", \"{self.lang}\")"
 
 
-class OOB_UNSUPPORTED(_OOB_BASE):
+class OOB_UNSUPPORTED(_OOB_BASE): # noqa: RUF100, S101
 	def __init__(self):
 		super().__init__(ValueTags.OOB_UNSUPPORTED)
 
 
-class OOB_UNKNOWN(_OOB_BASE):
+class OOB_UNKNOWN(_OOB_BASE): # noqa: RUF100, S101
 	def __init__(self):
 		super().__init__(ValueTags.OOB_UNKNOWN)
 
 
-class OOB_NO_VALUE(_OOB_BASE):
+class OOB_NO_VALUE(_OOB_BASE): # noqa: RUF100, S101
 	def __init__(self):
 		super().__init__(ValueTags.OOB_NO_VALUE)
 
 
-class INT_INTEGER(_INT_BASE):
+class INT_INTEGER(_INT_BASE): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.INT_INTEGER, value)
 
 
-class INT_BOOLEAN(_INT_BASE):
+class INT_BOOLEAN(_INT_BASE): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.INT_BOOLEAN, value)
 
@@ -108,7 +108,7 @@ class INT_BOOLEAN(_INT_BASE):
 		self.value = value != b"\x00"
 
 
-class INT_ENUMERATOR(_INT_BASE):
+class INT_ENUMERATOR(_INT_BASE): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.INT_ENUMERATOR, value)
 
@@ -121,13 +121,13 @@ class INT_ENUMERATOR(_INT_BASE):
 		return int(value).to_bytes(length = 4, byteorder = "big", signed = True)
 
 
-class BIN_UNSPECIFIED(_BIN_BASE):
+class BIN_UNSPECIFIED(_BIN_BASE): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.BIN_UNSPECIFIED, value)
 
 
 # RFC 8011 § 5.1.15
-class BIN_DATETIME(BaseValue):
+class BIN_DATETIME(BaseValue): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.BIN_DATETIME, value)
 
@@ -180,7 +180,7 @@ class BIN_DATETIME(BaseValue):
 
 
 # RFC 8011 § 5.1.16
-class BIN_RESOLUTION(BaseType):
+class BIN_RESOLUTION(BaseType): # noqa: RUF100, S101
 	def __init__(self, x_feed = None, y_feed = None, resolution = ResolutionType.DPI):
 		super().__init__(ValueTags.BIN_RESOLUTION)
 
@@ -206,7 +206,7 @@ class BIN_RESOLUTION(BaseType):
 
 
 # RFC 8011 § 5.1.14
-class BIN_RANGE_OF_INT(BaseType):
+class BIN_RANGE_OF_INT(BaseType): # noqa: RUF100, S101
 	def __init__(self, minimum = None, maximum = None):
 		super().__init__(ValueTags.BIN_RANGE_OF_INT)
 
@@ -224,7 +224,7 @@ class BIN_RANGE_OF_INT(BaseType):
 		return f"BIN_RANGE_OF_INT({self.minimum}, {self.maximum})"
 
 
-class BIN_COLLECTION(BaseValue):
+class BIN_COLLECTION(BaseValue): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.BIN_BEG_COLLECTION, value)
 
@@ -269,7 +269,7 @@ class BIN_COLLECTION(BaseValue):
 				else:
 					raise RuntimeError("Never got a STR_ATTR_NAME before values")
 			else:
-				raise RuntimeError("Found a delimiter tag while decoding BIN_COLLECTION")
+				raise RuntimeError("Found a delimiter tag while decoding BIN_COLLECTION") # noqa: TRY004
 
 		self.value = collection
 
@@ -287,57 +287,57 @@ class BIN_COLLECTION(BaseValue):
 		return f"BIN_COLLECTION({self.value})"
 
 
-class BIN_TEXT_WITH_LANG(_BIN_WITH_LANG):
+class BIN_TEXT_WITH_LANG(_BIN_WITH_LANG): # noqa: RUF100, S101
 	def __init__(self, value = None, lang = None):
 		super().__init__(ValueTags.BIN_TEXT_WITH_LANG, value, lang)
 
 
-class BIN_NAME_WITH_LANG(_BIN_WITH_LANG):
+class BIN_NAME_WITH_LANG(_BIN_WITH_LANG): # noqa: RUF100, S101
 	def __init__(self, value = None, lang = None):
 		super().__init__(ValueTags.BIN_NAME_WITH_LANG, value, lang)
 
 
-class STR_NAME(_STR_BASE):
+class STR_NAME(_STR_BASE): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.STR_NAME, value)
 
 
-class STR_TEXT(_STR_BASE):
+class STR_TEXT(_STR_BASE): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.STR_TEXT, value)
 
 
-class STR_KEYWORD(_STR_BASE):
+class STR_KEYWORD(_STR_BASE): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.STR_KEYWORD, value)
 
 
-class STR_URI(_STR_BASE):
+class STR_URI(_STR_BASE): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.STR_URI, value)
 
 
-class STR_URI_SCHEME(_STR_BASE):
+class STR_URI_SCHEME(_STR_BASE): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.STR_URI_SCHEME, value)
 
 
-class STR_CHARSET(_STR_BASE):
+class STR_CHARSET(_STR_BASE): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.STR_CHARSET, value)
 
 
-class STR_NATURAL_LANG(_STR_BASE):
+class STR_NATURAL_LANG(_STR_BASE): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.STR_NATURAL_LANG, value)
 
 
-class STR_MIME_TYPE(_STR_BASE):
+class STR_MIME_TYPE(_STR_BASE): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.STR_MIME_TYPE, value)
 
 
-class STR_ATTR_NAME(_STR_BASE):
+class STR_ATTR_NAME(_STR_BASE): # noqa: RUF100, S101
 	def __init__(self, value = None):
 		super().__init__(ValueTags.STR_ATTR_NAME, value)
 

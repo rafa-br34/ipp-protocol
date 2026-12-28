@@ -72,7 +72,7 @@ class Response:
 
 		return group.get(key, default)
 
-	def decode_response(self, packet: Serializer):
+	def decode_response(self, packet: Serializer): # NOSONAR(S3776)
 		(self.ver_major, self.ver_minor, self.status, self.identifier) = packet.rd_header()
 
 		groups = {}
@@ -171,7 +171,8 @@ class Client:
 		return urlparse.urlunparse(url)
 
 	def execute(self, operation, groups, data = None):
-		identifier = random.randint(0x00000001, 0x7FFFFFFF) # RFC 8011 § 4.1.2
+		# RFC 8011 § 4.1.2
+		identifier = random.randint(0x00000001, 0x7FFFFFFF) # NOSONAR
 		packet = Serializer()
 
 		request = self._build_request(operation, groups, data, identifier)

@@ -3,8 +3,6 @@ from .enumerators import DelimTags, Operations, ResolutionType, StatusCodes, Val
 from .ipp import Client, Request, Response
 from .serializer import Serializer
 
-__version__ = "0.1.0"
-
 __all__ = [
 	"Client",
 	"DelimTags",
@@ -16,5 +14,4 @@ __all__ = [
 	"StatusCodes",
 	"Types",
 	"ValueTags",
-	"__version__",
 ]
