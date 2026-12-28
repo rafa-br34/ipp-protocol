@@ -132,7 +132,7 @@ class Client:
 		user_name: str = "py_ipp-protocol-username",
 		user_agent: str = "py_ipp-protocol",
 		charset: str = "utf-8",
-		language: str = "en-US",
+		language: str = "en-us",
 		timeout: float = 10,
 		session: bool = True,
 		verify: bool = True

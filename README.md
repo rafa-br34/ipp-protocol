@@ -4,23 +4,37 @@ A pure Python implementation of the Internet Printing Protocol (IPP).
 
 [![Tests](https://github.com/rafa-br34/ipp-protocol/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/rafa-br34/ipp-protocol/actions/workflows/tests.yml)
 [![Coverage](https://codecov.io/gh/rafa-br34/ipp-protocol/branch/main/graph/badge.svg)](https://codecov.io/gh/rafa-br34/ipp-protocol)
-[![PyPI](https://img.shields.io/pypi/v/ipp-protocol?color=blue&label=PyPI)](https://pypi.org/project/wireguard-protocol/)
+[![PyPI](https://img.shields.io/pypi/v/ipp-protocol?color=blue&label=PyPI)](https://pypi.org/project/ipp-protocol/)
 [![Downloads](https://img.shields.io/pypi/dm/ipp-protocol)](https://pypistats.org/packages/ipp-protocol)
 
 ## Table of Contents
 
 - [ipp-protocol](#ipp-protocol)
   - [Table of Contents](#table-of-contents)
+  - [Installing](#installing)
   - [Usage](#usage)
-  - [Example](#example)
-  - [Motivation](#motivation)
+    - [Example](#example)
   - [References](#references)
+
+## Installing
+
+You can install ipp-protocol from PyPI using
+
+```bash
+pip install ipp-protocol
+```
+
+Alternatively, you can install directly from the repository using
+
+```bash
+pip install git+https://github.com/rafa-br34/ipp-protocol.git
+```
 
 ## Usage
 
 For more usage examples check [examples](/examples).
 
-## Example
+### Example
 
 ```py
 from ipp_protocol import Client, DelimTags, Operations, Types
@@ -70,10 +84,6 @@ response = client.execute(
 )
 print(response)
 ```
-
-## Motivation
-
-The motivation for this project stems from the fact that currently there are no clean universal IPP implementation written in pure Python.
 
 ## References
 
